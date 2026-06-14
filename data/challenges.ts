@@ -1,0 +1,191 @@
+import { Challenge } from "@/lib/types";
+
+// Runnable core-Java practice — compiled & graded for real via the runner.
+// Each starter defines a non-public `Solution` class; tests call its methods.
+// (Spring topics are taught in Concepts; these build the Java muscle underneath.)
+export const challenges: Challenge[] = [
+  {
+    id: "c-add", slug: "sum-two-ints", title: "Sum Two Integers",
+    difficulty: "Beginner", category: "Basics",
+    problem: "Implement add(a, b) that returns the sum of two integers. A warm-up to confirm the editor runs your Java.",
+    starterCode: `class Solution {\n  int add(int a, int b) {\n    // return the sum\n    return 0;\n  }\n}`,
+    tests: [
+      { name: "2 + 3 = 5", call: "new Solution().add(2, 3)", expected: "5" },
+      { name: "negatives", call: "new Solution().add(-4, 1)", expected: "-3" },
+      { name: "zeros", call: "new Solution().add(0, 0)", expected: "0" },
+    ],
+    hints: ["Return a + b."],
+    solution: `class Solution {\n  int add(int a, int b) {\n    return a + b;\n  }\n}`,
+    explanation: "The simplest method: take two inputs, return their sum. Confirms compile + run + grading work end to end.",
+  },
+  {
+    id: "c-factorial", slug: "factorial", title: "Factorial",
+    difficulty: "Beginner", category: "Loops",
+    problem: "Implement factorial(n) returning n! (1×2×…×n). factorial(0) is 1. Return a long so larger values fit.",
+    starterCode: `class Solution {\n  long factorial(int n) {\n    // multiply 1..n\n    return 0;\n  }\n}`,
+    tests: [
+      { name: "5! = 120", call: "new Solution().factorial(5)", expected: "120" },
+      { name: "0! = 1", call: "new Solution().factorial(0)", expected: "1" },
+      { name: "10! = 3628800", call: "new Solution().factorial(10)", expected: "3628800" },
+    ],
+    hints: ["Start a long result at 1.", "Loop i from 2 to n multiplying into the result."],
+    solution: `class Solution {\n  long factorial(int n) {\n    long result = 1;\n    for (int i = 2; i <= n; i++) result *= i;\n    return result;\n  }\n}`,
+    explanation: "Accumulate a running product in a long. The empty product (n ≤ 1) is 1, which the loop handles naturally.",
+    commonMistakes: ["Using int (overflows past 12!).", "Not handling 0! = 1."],
+  },
+  {
+    id: "c-reverse", slug: "reverse-string", title: "Reverse a String",
+    difficulty: "Beginner", category: "Strings",
+    problem: "Implement reverse(s) that returns the string reversed. \"abc\" → \"cba\".",
+    starterCode: `class Solution {\n  String reverse(String s) {\n    // return s reversed\n    return "";\n  }\n}`,
+    tests: [
+      { name: "abc → cba", call: "new Solution().reverse(\"abc\")", expected: "\"cba\"" },
+      { name: "single char", call: "new Solution().reverse(\"x\")", expected: "\"x\"" },
+      { name: "empty", call: "new Solution().reverse(\"\")", expected: "\"\"" },
+    ],
+    hints: ["new StringBuilder(s).reverse().toString() is the one-liner.", "Or loop from the end building a new string."],
+    solution: `class Solution {\n  String reverse(String s) {\n    return new StringBuilder(s).reverse().toString();\n  }\n}`,
+    explanation: "StringBuilder.reverse() does it in place efficiently. Manual version: walk indices from s.length()-1 down to 0.",
+    commonMistakes: ["Concatenating with + in a loop (O(n²)) — use StringBuilder.", "Not handling the empty string."],
+  },
+  {
+    id: "c-palindrome", slug: "is-palindrome", title: "Palindrome Check",
+    difficulty: "Beginner", category: "Strings",
+    problem: "Implement isPalindrome(s) returning true if s reads the same forwards and backwards (assume already lowercase, no spaces).",
+    starterCode: `class Solution {\n  boolean isPalindrome(String s) {\n    // same forwards and backwards?\n    return false;\n  }\n}`,
+    tests: [
+      { name: "racecar", call: "new Solution().isPalindrome(\"racecar\")", expected: "true" },
+      { name: "hello", call: "new Solution().isPalindrome(\"hello\")", expected: "false" },
+      { name: "empty is palindrome", call: "new Solution().isPalindrome(\"\")", expected: "true" },
+    ],
+    hints: ["Two pointers from both ends moving inward.", "Mismatch → false; meet in the middle → true."],
+    solution: `class Solution {\n  boolean isPalindrome(String s) {\n    int i = 0, j = s.length() - 1;\n    while (i < j) {\n      if (s.charAt(i) != s.charAt(j)) return false;\n      i++; j--;\n    }\n    return true;\n  }\n}`,
+    explanation: "The two-pointer pattern: compare ends moving inward, O(n) time, O(1) space. The empty/one-char string is trivially a palindrome.",
+  },
+  {
+    id: "c-max", slug: "max-in-array", title: "Max in an Array",
+    difficulty: "Beginner", category: "Arrays",
+    problem: "Implement max(nums) returning the largest value in a non-empty int array.",
+    starterCode: `class Solution {\n  int max(int[] nums) {\n    // largest element\n    return 0;\n  }\n}`,
+    tests: [
+      { name: "basic", call: "new Solution().max(new int[]{3, 7, 2, 9, 4})", expected: "9" },
+      { name: "negatives", call: "new Solution().max(new int[]{-5, -2, -9})", expected: "-2" },
+      { name: "single", call: "new Solution().max(new int[]{42})", expected: "42" },
+    ],
+    hints: ["Start best at nums[0], not 0 (negatives!).", "Loop and keep the larger."],
+    solution: `class Solution {\n  int max(int[] nums) {\n    int best = nums[0];\n    for (int n : nums) if (n > best) best = n;\n    return best;\n  }\n}`,
+    explanation: "Seed the running max with the first element (NOT 0, which breaks all-negative arrays), then take the larger each step.",
+    commonMistakes: ["Initializing best to 0 — fails on all-negative arrays.", "Off-by-one when starting the loop."],
+  },
+  {
+    id: "c-vowels", slug: "count-vowels", title: "Count Vowels",
+    difficulty: "Beginner", category: "Strings",
+    problem: "Implement countVowels(s) returning how many characters are vowels (a, e, i, o, u — lowercase).",
+    starterCode: `class Solution {\n  int countVowels(String s) {\n    // count a, e, i, o, u\n    return 0;\n  }\n}`,
+    tests: [
+      { name: "hello → 2", call: "new Solution().countVowels(\"hello\")", expected: "2" },
+      { name: "rhythm → 0", call: "new Solution().countVowels(\"rhythm\")", expected: "0" },
+      { name: "aeiou → 5", call: "new Solution().countVowels(\"aeiou\")", expected: "5" },
+    ],
+    hints: ["Loop each char; check if \"aeiou\".indexOf(c) >= 0.", "Increment a counter."],
+    solution: `class Solution {\n  int countVowels(String s) {\n    int count = 0;\n    for (char c : s.toCharArray()) if ("aeiou".indexOf(c) >= 0) count++;\n    return count;\n  }\n}`,
+    explanation: "Scan once; 'aeiou'.indexOf(c) >= 0 is a compact membership test. O(n).",
+  },
+  {
+    id: "c-fizzbuzz", slug: "fizzbuzz", title: "FizzBuzz",
+    difficulty: "Beginner", category: "Control Flow",
+    problem:
+      "Implement fizzbuzz(n): return \"Fizz\" if n is divisible by 3, \"Buzz\" if by 5, \"FizzBuzz\" if by both, otherwise the number as a string. The classic branching warm-up.",
+    starterCode: `class Solution {\n  String fizzbuzz(int n) {\n    // "Fizz" / "Buzz" / "FizzBuzz" / String.valueOf(n)\n    return "";\n  }\n}`,
+    tests: [
+      { name: "3 → Fizz", call: "new Solution().fizzbuzz(3)", expected: "\"Fizz\"" },
+      { name: "5 → Buzz", call: "new Solution().fizzbuzz(5)", expected: "\"Buzz\"" },
+      { name: "15 → FizzBuzz", call: "new Solution().fizzbuzz(15)", expected: "\"FizzBuzz\"" },
+      { name: "7 → \"7\"", call: "new Solution().fizzbuzz(7)", expected: "\"7\"" },
+    ],
+    hints: ["Check divisibility by 15 (or by 3 AND 5) FIRST.", "n % 3 == 0 tests divisibility by 3."],
+    solution: `class Solution {\n  String fizzbuzz(int n) {\n    if (n % 15 == 0) return "FizzBuzz";\n    if (n % 3 == 0) return "Fizz";\n    if (n % 5 == 0) return "Buzz";\n    return String.valueOf(n);\n  }\n}`,
+    explanation: "Order matters: test the combined case (divisible by 15) before the single cases, or the FizzBuzz branch never fires. The modulo operator % gives the remainder.",
+    commonMistakes: ["Checking %3 and %5 before %15 — multiples of 15 wrongly return just \"Fizz\".", "Returning the int instead of its string form."],
+  },
+  {
+    id: "c-sumlist", slug: "sum-list", title: "Sum a List",
+    difficulty: "Beginner", category: "Collections",
+    problem:
+      "Implement sumList(nums) returning the sum of all integers in a List<Integer>. An empty list sums to 0.",
+    starterCode: `class Solution {\n  int sumList(List<Integer> nums) {\n    // add up every element\n    return 0;\n  }\n}`,
+    tests: [
+      { name: "1+2+3+4 = 10", call: "new Solution().sumList(List.of(1, 2, 3, 4))", expected: "10" },
+      { name: "cancels out", call: "new Solution().sumList(List.of(-5, 5))", expected: "0" },
+      { name: "empty = 0", call: "new Solution().sumList(List.<Integer>of())", expected: "0" },
+    ],
+    hints: ["A for-each loop: for (int n : nums) total += n.", "Or nums.stream().mapToInt(Integer::intValue).sum()."],
+    solution: `class Solution {\n  int sumList(List<Integer> nums) {\n    int total = 0;\n    for (int n : nums) total += n;\n    return total;\n  }\n}`,
+    explanation: "Iterate the List with a for-each loop, accumulating into a total. Auto-unboxing turns each Integer into an int for the +=. The stream one-liner does the same.",
+    commonMistakes: ["Indexing with get(i) in a loop when for-each is cleaner.", "Forgetting the empty list returns 0 (the loop handles it naturally)."],
+  },
+  {
+    id: "c-distinct", slug: "count-distinct", title: "Count Distinct Words",
+    difficulty: "Beginner", category: "Collections",
+    problem:
+      "Implement countDistinct(words) returning how many UNIQUE strings are in the list. [\"a\",\"b\",\"a\",\"c\"] has 3 distinct.",
+    starterCode: `class Solution {\n  int countDistinct(List<String> words) {\n    // how many unique strings?\n    return 0;\n  }\n}`,
+    tests: [
+      { name: "a,b,a,c → 3", call: "new Solution().countDistinct(List.of(\"a\", \"b\", \"a\", \"c\"))", expected: "3" },
+      { name: "all same → 1", call: "new Solution().countDistinct(List.of(\"x\", \"x\", \"x\"))", expected: "1" },
+      { name: "empty → 0", call: "new Solution().countDistinct(List.<String>of())", expected: "0" },
+    ],
+    hints: ["A Set drops duplicates automatically.", "new HashSet<>(words).size() is the whole answer."],
+    solution: `class Solution {\n  int countDistinct(List<String> words) {\n    return new HashSet<>(words).size();\n  }\n}`,
+    explanation: "A Set holds only unique elements. Dump the list into a HashSet and its size IS the distinct count — the right data structure turns the problem into one line.",
+    commonMistakes: ["Manually nested-looping to detect duplicates (O(n²)) instead of using a Set.", "Using a List, which keeps duplicates."],
+  },
+  {
+    id: "c-generic-last", slug: "generic-last", title: "Generic last()",
+    difficulty: "Intermediate", category: "Generics",
+    problem:
+      "Implement a generic method <T> T last(List<T> items) returning the last element of any non-empty list — Strings, Integers, anything.",
+    starterCode: `class Solution {\n  <T> T last(List<T> items) {\n    // return the last element\n    return null;\n  }\n}`,
+    tests: [
+      { name: "ints → 3", call: "new Solution().last(List.of(1, 2, 3))", expected: "3" },
+      { name: "strings → b", call: "new Solution().last(List.of(\"a\", \"b\"))", expected: "\"b\"" },
+      { name: "single → 42", call: "new Solution().last(List.of(42))", expected: "42" },
+    ],
+    hints: ["The last index is items.size() - 1.", "Return items.get(items.size() - 1)."],
+    solution: `class Solution {\n  <T> T last(List<T> items) {\n    return items.get(items.size() - 1);\n  }\n}`,
+    explanation: "The type parameter <T> makes one method work for any element type with no casting — the caller's list type fixes T. The last index is size() - 1.",
+    commonMistakes: ["Hard-coding a type (String) instead of using <T>.", "Off-by-one: using size() instead of size() - 1 (IndexOutOfBounds)."],
+  },
+  {
+    id: "c-even-squares", slug: "sum-even-squares", title: "Sum of Even Squares (Streams)",
+    difficulty: "Intermediate", category: "Streams",
+    problem:
+      "Implement sumEvenSquares(nums): from an int[], keep the even numbers, square each, and return their sum. {1,2,3,4} → 2²+4² = 20.",
+    starterCode: `class Solution {\n  int sumEvenSquares(int[] nums) {\n    // filter evens, square, sum\n    return 0;\n  }\n}`,
+    tests: [
+      { name: "{1,2,3,4} → 20", call: "new Solution().sumEvenSquares(new int[]{1, 2, 3, 4})", expected: "20" },
+      { name: "no evens → 0", call: "new Solution().sumEvenSquares(new int[]{1, 3, 5})", expected: "0" },
+      { name: "{2,4} → 20", call: "new Solution().sumEvenSquares(new int[]{2, 4})", expected: "20" },
+    ],
+    hints: ["Arrays.stream(nums) gives an IntStream.", "Chain .filter(n -> n % 2 == 0).map(n -> n * n).sum()."],
+    solution: `class Solution {\n  int sumEvenSquares(int[] nums) {\n    return Arrays.stream(nums)\n        .filter(n -> n % 2 == 0)\n        .map(n -> n * n)\n        .sum();\n  }\n}`,
+    explanation: "A stream pipeline reads as the problem statement: filter evens → map to squares → sum. Lazy intermediate ops (filter/map) do nothing until the terminal sum() runs them.",
+    commonMistakes: ["Reusing the stream after a terminal op (it's consumed once).", "Mutating an external accumulator inside the lambda instead of using sum()."],
+  },
+  {
+    id: "c-safeparse", slug: "safe-parse", title: "Safe Parse (Exceptions)",
+    difficulty: "Intermediate", category: "Exceptions",
+    problem:
+      "Implement safeParse(s, fallback): return the integer parsed from s, or fallback if s isn't a valid integer. \"42\"→42, \"abc\"→fallback.",
+    starterCode: `class Solution {\n  int safeParse(String s, int fallback) {\n    // parse s, or return fallback on failure\n    return fallback;\n  }\n}`,
+    tests: [
+      { name: "\"42\" → 42", call: "new Solution().safeParse(\"42\", 0)", expected: "42" },
+      { name: "\"abc\" → -1", call: "new Solution().safeParse(\"abc\", -1)", expected: "-1" },
+      { name: "\"-8\" → -8", call: "new Solution().safeParse(\"-8\", 0)", expected: "-8" },
+    ],
+    hints: ["Integer.parseInt(s) throws NumberFormatException on bad input.", "Wrap it in try/catch and return fallback in the catch."],
+    solution: `class Solution {\n  int safeParse(String s, int fallback) {\n    try {\n      return Integer.parseInt(s);\n    } catch (NumberFormatException e) {\n      return fallback;\n    }\n  }\n}`,
+    explanation: "Integer.parseInt throws NumberFormatException on non-numeric input. Catch exactly that exception and return the fallback — handle the specific failure, don't swallow everything.",
+    commonMistakes: ["Catching the broad Exception instead of NumberFormatException.", "Catching but then ignoring the fallback (returning 0 regardless)."],
+  },
+];
